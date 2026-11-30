@@ -23,15 +23,9 @@ types are:
  ink-extents of glyphs.
  \item glyphIndex: This maps a Unicode codepoint (as seen in DVI output)
  to a character index in the font.
-\item resolveScriptType: This extension was specifically built into the
- \code{xdvir::FontLibrary} interface for the \code{upxdvir} implementation.
- This returns either \code{CJK} or \code{Latin}, depending on where the font
- file was found.
 }
 }
 \seealso{
-\code{xdvir::SupportedScriptTypes}
-
 \code{xdvir::FontLibrary}
 
 \code{xdvir::render}

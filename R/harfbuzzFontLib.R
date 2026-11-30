@@ -95,18 +95,6 @@ upGlyphIndex <- function(raw, fontName, fontLib, direction = 1) {
     .hbGlyphIndex(value, fontName, direction)
 }
 
-resolveScriptType <- function(fontName) {
-    # message("Resolve script type for: ", fontName)
-    if (fontName %in% get(FONT_CACHE_CJK)) {
-        xdvir::ScriptTypeCJK
-    } else if (fontName %in% get(FONT_CACHE_LATIN)) {
-        xdvir::ScriptTypeLatin
-    } else {
-        # TODO: Document this fallback.
-        xdvir::ScriptTypeLatin
-    }
-}
-
 #' @title Retrieve Font Metrics and Glyph Indices Using HarfBuzz
 #' @description Provides utility based on the \code{xdvir::FontLibrary}
 #' object. It uses the HarfBuzz shaping engine to obtain glyph indices
@@ -123,12 +111,7 @@ resolveScriptType <- function(fontName) {
 #'  ink-extents of glyphs.
 #'  \item glyphIndex: This maps a Unicode codepoint (as seen in DVI output)
 #'  to a character index in the font.
-#' \item resolveScriptType: This extension was specifically built into the
-#'  \code{xdvir::FontLibrary} interface for the \code{upxdvir} implementation.
-#'  This returns either \code{CJK} or \code{Latin}, depending on where the font
-#'  file was found.
 #' }
-#' @seealso \code{xdvir::SupportedScriptTypes}
 #' @seealso \code{xdvir::FontLibrary}
 #' @seealso \code{xdvir::render}
 #' @export
@@ -136,6 +119,5 @@ HBfontLibrary <- xdvir::FontLibrary(
     glyphWidth = hbGlyphWidth,
     glyphHeight = hbGlyphHeight,
     glyphBounds = hbGlyphBounds,
-    glyphIndex = upGlyphIndex,
-    resolveScriptType = resolveScriptType
+    glyphIndex = upGlyphIndex
 )

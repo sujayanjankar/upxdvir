@@ -15,11 +15,11 @@ test_that("can initialise the engine", {
 
 test_that("can build uptex args", {
     expect_equal(
-        upxdvir:::buildUpTeXargs("signature", "/path/to/nowhere"),
+        upxdvir:::buildUpTeXargs("signature", "/path/to/not/windows"),
         paste0(
             "-latex=\"uplatex -output-comment='signature'",
-            " '-output-directory=/path/to/nowhere'\" -auxdir=/path/to/nowhere",
-            " -outdir=/path/to/nowhere -dvi"
+            " '-output-directory=/path/to/not/windows'\" -auxdir=/path/to/not/windows",
+            " -outdir=/path/to/not/windows -dvi"
         )
     )
 })
@@ -31,12 +31,12 @@ test_that("can build uptex args for windows", {
         .package = "upxdvir"
     )
     expect_equal(
-        upxdvir:::buildUpTeXargs("signature", "/path/to/nowhere"),
+        upxdvir:::buildUpTeXargs("signature", "/path/to/windows"),
         # Extra quoting hell for windows.
         paste0(
             "-latex=\"uplatex -output-comment='signature'\" ",
-            "'-output-directory=/path/to/nowhere' ",
-            "-auxdir=/path/to/nowhere -outdir=/path/to/nowhere -dvi"
+            "'-output-directory=/path/to/windows' ",
+            "-auxdir=/path/to/windows -outdir=/path/to/windows -dvi"
         )
     )
 })

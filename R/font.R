@@ -1,8 +1,6 @@
 require(fs)
 
 FONT_CACHE_PREFIX <- "up-font-def-"
-FONT_CACHE_CJK <- "up-font-cjk-"
-FONT_CACHE_LATIN <- "up-font-ltn-"
 FONT_CACHE_HW <- "up-font-half-width-"
 ALLOWED_PTEX_FONT_FAMILIES <- "up-font-ptex-maps"
 
@@ -145,11 +143,6 @@ upFontFile <- function(fontNameWithoutExtension) {
             )
         }
         # message("Found: ", latinFont)
-        # Cache font names from the DVI output against their type.
-        if (!is.na(latinFont)) {
-            latinFonts <- get(FONT_CACHE_LATIN)
-            set(FONT_CACHE_LATIN, c(latinFonts, fontNameWithoutExtension))
-        }
     } else {
         strContentFile <- readVirtualFontName(filePath)
         # Kanji fonts have their OTF font name as the final column
@@ -170,10 +163,7 @@ upFontFile <- function(fontNameWithoutExtension) {
             cjkFont <- .lookupFont(strContentFile, get("kanjix.map.path"))
         }
         # message("Found: ", cjkFont)
-        # Cache font names from the DVI output against their type.
         if (!is.na(cjkFont)) {
-            cjkFonts <- get(FONT_CACHE_CJK)
-            set(FONT_CACHE_CJK, c(cjkFonts, fontNameWithoutExtension))
             tfmFile <- lookupKpathsea(paste0(fontNameWithoutExtension, ".tfm"))
             if (!is.na(tfmFile)) {
                 hwCacheKey <- paste0(FONT_CACHE_HW, basename(cjkFont))
