@@ -14,36 +14,27 @@ test_that("can initialise the engine", {
 })
 
 test_that("can build uptex args", {
-    expect_equal(
-        upxdvir:::buildUpTeXargs("signature", "/path/to/not/windows"),
-        paste0(
-            "-latex=\"uplatex -output-comment='signature'",
-            " '-output-directory=/path/to/not/windows'\" ",
-            "-auxdir=/path/to/not/windows",
-            " -outdir=/path/to/not/windows -dvi"
+    test_that("can build uptex args", {
+        win <- upxdvir:::getPlatform() == "windows"
+        dir <- if (win) "/path/to/windows" else "/path/to/not/windows"
+        expected <- if (win) {
+            paste0(
+                "-latex=\"uplatex -output-comment=\\\"signature\\\"\" ",
+                "\"-output-directory=", dir, "\" ",
+                "-auxdir=", dir,
+                " -outdir=", dir, " -dvi"
+            )
+        } else {
+            paste0(
+                "-latex=\"uplatex -output-comment='signature'",
+                " '-output-directory=", dir, "'\" ",
+                "-auxdir=", dir,
+                " -outdir=", dir, " -dvi"
+            )
+        }
+        expect_equal(
+            upxdvir:::buildUpTeXargs("signature", dir),
+            expected
         )
-    )
-})
-
-
-test_that("can build uptex args for windows", {
-    local_mocked_bindings(
-        getPlatform = \() "windows",
-        .package = "upxdvir"
-    )
-    local_mocked_bindings(
-        shQuote = function(x, type = "cmd") {
-            paste0('"', x, '"')
-        },
-        .package = "base"
-    )
-
-    expect_equal(
-        upxdvir:::buildUpTeXargs("signature", "/path/to/windows"),
-        paste0(
-            "-latex=\"uplatex -output-comment=\"signature\"\" ",
-            "\"-output-directory=/path/to/windows\" ",
-            "-auxdir=/path/to/windows -outdir=/path/to/windows -dvi"
-        )
-    )
+    })
 })
