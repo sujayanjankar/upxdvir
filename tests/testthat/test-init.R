@@ -18,7 +18,8 @@ test_that("can build uptex args", {
         upxdvir:::buildUpTeXargs("signature", "/path/to/not/windows"),
         paste0(
             "-latex=\"uplatex -output-comment='signature'",
-            " '-output-directory=/path/to/not/windows'\" -auxdir=/path/to/not/windows",
+            " '-output-directory=/path/to/not/windows'\" ",
+            "-auxdir=/path/to/not/windows",
             " -outdir=/path/to/not/windows -dvi"
         )
     )
@@ -27,15 +28,21 @@ test_that("can build uptex args", {
 
 test_that("can build uptex args for windows", {
     local_mocked_bindings(
-        get_os_type = \() "windows",
+        getPlatform = \() "windows",
         .package = "upxdvir"
     )
+    local_mocked_bindings(
+        shQuote = function(x, type = "cmd") {
+            paste0('"', x, '"')
+        },
+        .package = "base"
+    )
+
     expect_equal(
         upxdvir:::buildUpTeXargs("signature", "/path/to/windows"),
-        # Extra quoting hell for windows.
         paste0(
-            "-latex=\"uplatex -output-comment='signature'\" ",
-            "'-output-directory=/path/to/windows' ",
+            "-latex=\"uplatex -output-comment=\"signature\"\" ",
+            "\"-output-directory=/path/to/windows\" ",
             "-auxdir=/path/to/windows -outdir=/path/to/windows -dvi"
         )
     )
