@@ -6,13 +6,15 @@ Title: 'upxdvir': An 'xdvir' Extension for Vertically Typesetting LaTeX
 Description: Extends the 'xdvir' package with support for vertical 
         typesetting using the 'upLaTeX' typesetting engine.
 Date: 2026-08-01
-Authors@R: person(
-    given = "Sujay",
-    family = "Anjankar",
-    role = c("aut", "cre"),
-    email = "sanj402@aucklanduni.ac.nz")
+Authors@R: c(
+        person("Sujay", "Anjankar", email = "sujayanjankar@gmail.com",
+                        role = c("aut", "cre")),
+        person("Paul", "Murrell", email = "paul@stat.auckland.ac.nz",
+                    comment = c(ORCID = "0000-0002-3224-8858"), 
+                    role = c("aut", "rev"))
+    )
 Author: Sujay Anjankar [aut, cre]
-Maintainer: Sujay Anjankar <sanj402@aucklanduni.ac.nz>
+Maintainer: Sujay Anjankar <sujayanjankar@gmail.com>
 License: GPL-3
 Depends:
     R (>= 4.1.0),
