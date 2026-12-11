@@ -21,7 +21,6 @@ initialiseEngine <- function() {
             buildArgs = buildUpTeXargs,
             preamble = c(
                 "\\pagestyle{empty}",
-                # TODO: Consider conditionally loading pxrubrica?
                 "\\usepackage{pxrubrica}",
                 "\\usepackage{plext}",
                 "\\setlength{\\parindent}{0pt}"

@@ -1,10 +1,8 @@
 # `{upxdvir}`
 
-<!-- TODO: Switch to main. -->
+[![{upxdvir} Package Check](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml/badge.svg?branch=main)](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml)
 
-[![{upxdvir} Package Check](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml/badge.svg?branch=feature%2Ffirst-implementation)](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml)
-
-[![{upxdvir} Code Coverage](https://codecov.io/github/sujayanjankar/upxdvir/branch/feature%2Ffirst-implementation/graph/badge.svg?token=BBHJO1S814)](https://codecov.io/github/sujayanjankar/upxdvir)
+[![{upxdvir} Code Coverage](https://codecov.io/github/sujayanjankar/upxdvir/branch/main/graph/badge.svg?token=BBHJO1S814)](https://codecov.io/github/sujayanjankar/upxdvir)
   
 # `{upxdvir}` {-}
 
