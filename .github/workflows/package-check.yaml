@@ -35,7 +35,7 @@ jobs:
             [ "$RUNNER_OS" = Windows ] && TLMGR=tlmgr.bat
             $TLMGR update --self
             $TLMGR install hyperref ipaex japanese-otf \
-              latexmk ptex ptex-base ptex-fontmaps \
+              latexmk lm ptex ptex-base ptex-fontmaps \
               uplatex uptex uptex-base uptex-fonts pxrubrica
           fi
       - name: R CMD check
@@ -43,6 +43,10 @@ jobs:
         with:
           macos-deps: freetype harfbuzz
           check-flags: --as-cran
+      - name: Install Dependencies for Code Coverage
+        shell: bash
+        run: |
+            Rscript -e 'install.packages(c("covr", "xdvir", "hexView", "systemfonts"), dependencies = TRUE, repos = "https://cloud.r-project.org")'
       - name: Run Unit Tests
         shell: bash
         run: |
