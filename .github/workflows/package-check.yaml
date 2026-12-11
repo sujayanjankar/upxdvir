@@ -38,12 +38,10 @@ jobs:
               latexmk lm ptex ptex-base ptex-fontmaps \
               uplatex uptex uptex-base uptex-fonts pxrubrica
           fi
-      - name: Install xdvir from GitHub
+      - name: Install covr
         shell: bash
         run: |
-            Rscript -e 'install.packages(c("remotes", "covr", "fs", "httr", "systemfonts"), dependencies = TRUE, repos = "https://cloud.r-project.org"); remotes::install_github("pmur002/xdvir#5")'
-        env:
-            GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+            Rscript -e 'install.packages(c("covr"), dependencies = TRUE, repos = "https://cloud.r-project.org")'
       - name: R CMD check
         uses: s-u/R-actions/pkg-check@v2
         with:
