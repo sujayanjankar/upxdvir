@@ -41,7 +41,7 @@ jobs:
       - name: Install covr
         shell: bash
         run: |
-            Rscript -e 'install.packages(c("covr"), dependencies = TRUE, repos = "https://cloud.r-project.org")'
+            Rscript -e 'install.packages(c("covr", "xdvir", "hexView"), dependencies = TRUE, repos = "https://cloud.r-project.org")'
       - name: R CMD check
         uses: s-u/R-actions/pkg-check@v2
         with:
