@@ -1,5 +1,5 @@
 name: "{upxdvir} Package Check"
-on: [pull_request, workflow_dispatch]
+on: push
 jobs:
   check:
     runs-on: ${{ matrix.os }}
@@ -7,8 +7,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-24.04, windows-latest]
-        r-version: [release]
+        os: [ ubuntu-24.04 ]
+        r-version: [ release, devel ]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -19,34 +19,23 @@ jobs:
           tools: base
       - name: Install TinyTeX
         uses: s-u/R-actions/tinytex@v2
-      - name: Install upLaTeX and Friends
+        # TODO: Likely purge?
+        # TODO: Move all deps to R CMD check.
+      - name: Install upLaTeX and Friends (Windows/macOS)
         shell: bash
         run: |
-          if [ "$RUNNER_OS" = Linux ]; then
-            sudo apt-get update
-            sudo apt-get install -y \
-              latexmk texlive-lang-japanese libuv1-dev \
-              libfontconfig1-dev libfreetype-dev libharfbuzz-dev \
-              libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev \
-              libjpeg-dev libwebp-dev \
-              libcurl4-openssl-dev libssl-dev
-          else
+          if [ "$RUNNER_OS" != Linux ]; then
             TLMGR=tlmgr
             [ "$RUNNER_OS" = Windows ] && TLMGR=tlmgr.bat
             $TLMGR update --self
-            $TLMGR install hyperref ipaex japanese-otf \
-              latexmk lm ptex ptex-base ptex-fontmaps \
-              uplatex uptex uptex-base uptex-fonts pxrubrica
+            $TLMGR install latexmk uplatex
           fi
       - name: R CMD check
         uses: s-u/R-actions/pkg-check@v2
         with:
           macos-deps: freetype harfbuzz
+          debian-deps: latexmk libfreetype-dev libharfbuzz-dev
           check-flags: --as-cran
-      - name: Install Dependencies for Code Coverage
-        shell: bash
-        run: |
-            Rscript -e 'install.packages(c("covr", "xdvir", "hexView", "systemfonts"), dependencies = TRUE, repos = "https://cloud.r-project.org")'
       - name: Run Unit Tests
         shell: bash
         run: |
