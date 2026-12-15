@@ -34,7 +34,7 @@ jobs:
         uses: s-u/R-actions/pkg-check@v2
         with:
           macos-deps: freetype harfbuzz
-          debian-deps: latexmk libcurl4-openssl-dev libfontconfig1-dev libfreetype-dev libfribidi-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff5-dev libuv1-dev libwebp-dev ptex-fontmaps
+          debian-deps: latexmk libcurl4-openssl-dev libfontconfig1-dev libfreetype-dev libfribidi-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff5-dev libuv1-dev libwebp-dev texlive-lang-japanese
           check-flags: --as-cran
       - name: Run Unit Tests
         shell: bash
