@@ -13,7 +13,7 @@ Authors@R: c(
                     comment = c(ORCID = "0000-0002-3224-8858"), 
                     role = c("aut", "rev"))
     )
-Author: Sujay Anjankar [aut, cre]
+Author: Sujay Anjankar [aut, cre], Paul Murrell [aut, rev] (ORCID: <https://orcid.org/0000-0002-3224-8858>)
 Maintainer: Sujay Anjankar <sujayanjankar@gmail.com>
 License: GPL-3
 Depends:
