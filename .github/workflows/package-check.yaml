@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-24.04 ]
+        os: [ windows-latest, ubuntu-24.04 ]
         r-version: [ devel ]
     steps:
       - name: Checkout
@@ -34,12 +34,12 @@ jobs:
         uses: s-u/R-actions/pkg-check@v2
         with:
           macos-deps: freetype harfbuzz
-          debian-deps: latexmk libcurl4-openssl-dev libfontconfig1-dev libfreetype-dev libfribidi-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff5-dev libuv1-dev libwebp-dev texlive-lang-japanese
+          debian-deps: latexmk libcurl4-openssl-dev libfontconfig1-dev libfreetype-dev libfribidi-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff5-dev libuv1-dev libwebp-dev libxml2-dev texlive-lang-japanese
           check-flags: --as-cran
       - name: Run Unit Tests
         shell: bash
         run: |
-           R_LIBS="$BLDIR/Rlib" Rscript -e 'cov <- covr::package_coverage(quiet = FALSE, clean = FALSE, install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")); print(cov); covr::to_cobertura(cov)'
+           R_LIBS="$BLDIR/Rlib" Rscript -e 'install.packages("xml2"); cov <- covr::package_coverage(quiet = FALSE, clean = FALSE, install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")); print(cov); covr::to_cobertura(cov)'
       - name: Upload to app.codecov.io
         uses: codecov/codecov-action@v5
         with:
