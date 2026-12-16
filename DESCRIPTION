@@ -5,7 +5,7 @@ Title: 'upxdvir': An 'xdvir' Extension for Vertically Typesetting LaTeX
         Fragments
 Description: Extends the 'xdvir' package with support for vertical 
         typesetting using the 'upLaTeX' typesetting engine.
-Date: 2026-08-01
+Date: 2026-12-16
 Authors@R: c(
         person("Sujay", "Anjankar", email = "sujayanjankar@gmail.com",
                         role = c("aut", "cre")),
@@ -27,6 +27,7 @@ Suggests:
     covr,
     grid,
     knitr,
+    magick,
     ragg,
     rmarkdown,
     gggrid,

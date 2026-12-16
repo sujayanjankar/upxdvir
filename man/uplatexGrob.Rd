@@ -12,10 +12,9 @@ uplatexGrob(text, direction = "vertical", height = NULL, verbose = FALSE, ...)
 \item{direction}{Can be either \code{horizontal} or \code{vertical}.
 Default: \code{vertical}.}
 
-\item{height}{For \code{grid.uplatex}, height is supplied as a part of the
-graphical parameters (\code{gpar}s). For \code{uplatexGrob}, height is a
-parameter of its own. Height is interpreted by \code{minipagePackage}.
-So it can be a number (as \code{npc}), or a \code{grid::unit}. Default: 0}
+\item{height}{Height is interpreted by \code{minipagePackage}.
+So it can be a number (as \code{npc}), or a \code{grid::unit}. 
+Default: unset.}
 
 \item{verbose}{If \code{TRUE}, prints trace logging. Default: \code{FALSE}}
 

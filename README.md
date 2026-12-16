@@ -2,7 +2,7 @@
 
 [![{upxdvir} Package Check](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml/badge.svg?branch=main)](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml)
 
-[![{upxdvir} Code Coverage](https://codecov.io/github/sujayanjankar/upxdvir/graph/badge.svg?token=BBHJO1S814)](https://codecov.io/github/sujayanjankar/upxdvir)
+[![{upxdvir} Code Coverage](https://codecov.io/github/sujayanjankar/upxdvir/graph/badge.svg?token=BBHJO1S814)](https://app.codecov.io/github/sujayanjankar/upxdvir)
 
 # `{upxdvir}`
 

@@ -5,8 +5,9 @@
 #' Default: \code{vertical}.
 #' @param verbose If \code{TRUE}, prints trace logging. Default: \code{FALSE}
 #' @param \dots Additional parameters sent to \code{xdvir::grid.latex}
-#' @details Height can be a number (interpreted as
-#' a \code{grid} \code{npc} unit), or a \code{grid::unit}. Default: unset.
+#' @param height Height is interpreted by \code{minipagePackage}.
+#' So it can be a number (as \code{npc}), or a \code{grid::unit}. 
+#' Default: unset.
 #' @export
 #' @importFrom xdvir grid.latex
 #' @examples \dontrun{
@@ -127,10 +128,9 @@ element_uplatex <- function(
 #' @param direction Can be either \code{horizontal} or \code{vertical}.
 #' Default: \code{vertical}.
 #' @param verbose If \code{TRUE}, prints trace logging. Default: \code{FALSE}
-#' @param height For \code{grid.uplatex}, height is supplied as a part of the
-#' graphical parameters (\code{gpar}s). For \code{uplatexGrob}, height is a
-#' parameter of its own. Height is interpreted by \code{minipagePackage}.
-#' So it can be a number (as \code{npc}), or a \code{grid::unit}. Default: 0
+#' @param height Height is interpreted by \code{minipagePackage}.
+#' So it can be a number (as \code{npc}), or a \code{grid::unit}. 
+#' Default: unset.
 #' @param \dots Additional parameters sent to \code{xdvir::latexGrob}
 #' @examples \dontrun{
 #' # Needs upLaTeX and grid.

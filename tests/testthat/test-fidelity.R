@@ -75,6 +75,10 @@ cleanup <- function(removeResults = FALSE) {
     }
 }
 
+# This is not a functional unit-test.
+# Run the following function to run fidelity
+# checks between uplatex + dvipdfmx output and
+# upxdvir output.
 noRun <- function(strict = FALSE, removeResults = FALSE) {
     generatePdfs()
     compare(strict)

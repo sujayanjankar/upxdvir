@@ -1,6 +1,7 @@
 require(upxdvir)
 
-test_that("can initialise with defaults", {
+test_that("can initialise with defaults (not pfb)", {
+    options(upxdvir.pfb = FALSE)
     local_mocked_bindings(
         get = function(key) {
             return(c("haranoaji"))
@@ -17,7 +18,26 @@ test_that("can initialise with defaults", {
     ))
 })
 
-test_that("uses noalphabet with a bad font family", {
+test_that("can initialise with defaults (pfb)", {
+    options(upxdvir.pfb = TRUE)
+    local_mocked_bindings(
+        get = function(key) {
+            return(c("haranoaji"))
+        }, .package = "upxdvir"
+    )
+    pp <- upxdvir::pxchfonPackage()
+    expect_equal(class(pp), "LaTeXpackage")
+    expect_equal(pp$name, "pxchfon")
+    expect_equal(pp$prefix, " \\gtfamily\\sffamily")
+    expect_equal(pp$preamble, paste0(
+        "\\usepackage[deluxe,uplatex]{otf}\n",
+        "\\usepackage[dvipdfmx,unicode,noalphabet,haranoaji]{pxchfon}"
+    ))
+    options(upxdvir.pfb = FALSE)
+})
+
+test_that("uses noalphabet with a bad font family (not pfb)", {
+    options(upxdvir.pfb = FALSE)
     local_mocked_bindings(
         get = function(key) {
             return(c("haranoaji"))
@@ -32,6 +52,24 @@ test_that("uses noalphabet with a bad font family", {
         "\\usepackage{mathastext}\n\\usepackage[deluxe,uplatex]{otf}\n",
         "\\usepackage[dvipdfmx,unicode,noalphabet]{pxchfon}"
     ))
+})
+
+test_that("uses noalphabet with a bad font family (pfb)", {
+    options(upxdvir.pfb = TRUE)
+    local_mocked_bindings(
+        get = function(key) {
+            return(c("haranoaji"))
+        }, .package = "upxdvir"
+    )
+    expect_message(
+        pp <- upxdvir::pxchfonPackage("notharanoaji"),
+        "Unsupported font family, using default instead."
+    )
+    expect_equal(pp$preamble, paste0(
+        "\\usepackage[deluxe,uplatex]{otf}\n",
+        "\\usepackage[dvipdfmx,unicode,noalphabet]{pxchfon}"
+    ))
+    options(upxdvir.pfb = FALSE)
 })
 
 

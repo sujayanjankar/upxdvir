@@ -12,16 +12,16 @@ grid.uplatex(text, direction = "vertical", height = NULL, verbose = FALSE, ...)
 \item{direction}{Can be either \code{horizontal} or \code{vertical}.
 Default: \code{vertical}.}
 
+\item{height}{Height is interpreted by \code{minipagePackage}.
+So it can be a number (as \code{npc}), or a \code{grid::unit}. 
+Default: unset.}
+
 \item{verbose}{If \code{TRUE}, prints trace logging. Default: \code{FALSE}}
 
 \item{\dots}{Additional parameters sent to \code{xdvir::grid.latex}}
 }
 \description{
 Draws a glyph grob on the specified graphics device.
-}
-\details{
-Height can be a number (interpreted as
-a \code{grid} \code{npc} unit), or a \code{grid::unit}. Default: unset.
 }
 \examples{
 \dontrun{
