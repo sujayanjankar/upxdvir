@@ -168,7 +168,7 @@ When typesetting vertically, wrapping is driven by the height instead, and lines
 ```{r height-ex}
 grid.uplatex(
     "確率変数 $Z$ は、平均0、分散1の標準正規分布 $Z \\sim \\mathcal{N}(0, 1)$ に従います。",
-    gp = grid::gpar(height = grid::unit(2, "inches"))
+    height = grid::unit(2, "inches")
 )
 ```
 
@@ -189,7 +189,7 @@ grid.uplatex(
         "The \\texttt{direction = \"horizontal\"}",
         "parameter typesets text horizontally."
     ),
-    gp = gpar(width = unit(3, "in")),
+    width = unit(3, "in"),
     y = .75, direction = "horizontal"
 )
 grid.uplatex("「JRまで 0.5 km」と聞いた。", direction = "horizontal")

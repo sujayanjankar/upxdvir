@@ -5,36 +5,42 @@
 #' Default: \code{vertical}.
 #' @param verbose If \code{TRUE}, prints trace logging. Default: \code{FALSE}
 #' @param \dots Additional parameters sent to \code{xdvir::grid.latex}
-#' @details Height should be supplied as a part of the
-#' graphical parameters (\code{gpar}s). It can be a number (interpreted as
-#' \code{npc}), or a \code{grid::unit}. Default: unset.
+#' @details Height can be a number (interpreted as
+#' a \code{grid} \code{npc} unit), or a \code{grid::unit}. Default: unset.
 #' @export
 #' @importFrom xdvir grid.latex
 #' @examples \dontrun{
 #' # Needs upLaTeX and grid.
 #' grid.uplatex("Text")
-#' grid.uplatex("Text", gp = grid::gpar(height = grid::unit(1, "in")))
+#' grid.uplatex("Text", height = grid::unit(1, "in"))
 #' }
 #' @seealso \link{minipagePackage}
 #' @seealso \code{xdvir::grid.latex}
 #' @seealso \code{xdvir::latexGrob}
 #' @seealso \code{grid::unit}
-grid.uplatex <- function(text, direction = "vertical", verbose = FALSE, ...) {
+grid.uplatex <- function(
+  text, direction = "vertical", height = NULL, verbose = FALSE, ...
+) {
     .clearFontCache()
     if (verbose) {
-        .innerGridUplatex(text, ..., direction = direction)
+        .innerGridUplatex(text, direction = direction, height = height, ...)
     } else {
-        quiet(.innerGridUplatex(text, ..., direction = direction))
+        quiet(
+            .innerGridUplatex(
+                text,
+                direction = direction, height = height, ...
+            )
+        )
     }
 }
 
-.innerGridUplatex <- function(text, direction, ...) {
+.innerGridUplatex <- function(text, direction, height = NULL, ...) {
     otherArgs <- list(...)
     pkgs <- c()
     dimToLimit <- if (resolveDirection(direction) == "vertical") {
-        otherArgs$gp$height
+        height
     } else {
-        otherArgs$gp$width
+        otherArgs$width
     }
     if (!is.null(dimToLimit)) {
         pkgs <- c(pkgs, list(minipagePackage(dimToLimit)))
@@ -70,7 +76,7 @@ grid.uplatex <- function(text, direction = "vertical", verbose = FALSE, ...) {
 #' @seealso \link{minipagePackage}
 #' @seealso \code{xdvir::element_latex}
 element_uplatex <- function(
-  height = NULL, direction = "vertical",
+  direction = "vertical", height = NULL,
   angle = if (resolveDirection(direction) == "vertical") -0 else 0,
   vjust = if (resolveDirection(direction) == "vertical") 0.5 else 0,
   verbose = FALSE, ...
@@ -78,18 +84,18 @@ element_uplatex <- function(
     .clearFontCache()
     if (verbose) {
         .innerElementUplatex(...,
-            height = height,
-            direction = direction, angle = angle, vjust = vjust
+            direction = direction, height = height,
+            angle = angle, vjust = vjust
         )
     } else {
         quiet(.innerElementUplatex(...,
-            height = height,
-            direction = direction, angle = angle, vjust = vjust
+            direction = direction, height = height,
+            angle = angle, vjust = vjust
         ))
     }
 }
 
-.innerElementUplatex <- function(height, direction, ...) {
+.innerElementUplatex <- function(direction, height, ...) {
     otherArgs <- list(...)
     pkgs <- c()
     dimToLimit <- if (resolveDirection(direction) == "vertical") {
@@ -139,7 +145,7 @@ element_uplatex <- function(
 #' @importFrom xdvir latexGrob
 #' @return A \code{xdvir::DVIgrob} object
 uplatexGrob <- function(
-  text, height = NULL, direction = "vertical", verbose = FALSE, ...
+  text, direction = "vertical", height = NULL, verbose = FALSE, ...
 ) {
     .clearFontCache()
     if (verbose) {
@@ -155,7 +161,7 @@ uplatexGrob <- function(
     }
 }
 
-.innerUplatexGrob <- function(text, height, direction, ...) {
+.innerUplatexGrob <- function(text, direction, height, ...) {
     otherArgs <- list(...)
     pkgs <- c()
     dimToLimit <- if (resolveDirection(direction) == "vertical") {

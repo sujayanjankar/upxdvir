@@ -28,13 +28,13 @@ test_that(".innerGridUplatex suppresses ligatures and adds fixed params", {
     expect_identical(cap$args$fixed, "vertical")
 })
 
-test_that(".innerGridUplatex takes minipage from gp height/width", {
+test_that(".innerGridUplatex takes minipage from height/width", {
     cap <- setup_mocks()
-    .innerGridUplatex("a", direction = "vertical", gp = list(height = 5))
+    .innerGridUplatex("a", direction = "vertical", height = .25)
     expect_identical(cap$args$packages, list("mp"))
-    .innerGridUplatex("a", direction = "horizontal", gp = list(width = 5))
+    .innerGridUplatex("a", direction = "horizontal", width = .25)
     expect_identical(cap$args$packages, list("mp"))
-    .innerGridUplatex("a", direction = "horizontal", gp = list(height = 5))
+    .innerGridUplatex("a", direction = "horizontal", height = .25)
     expect_null(cap$args$packages)
 })
 
@@ -42,7 +42,7 @@ test_that(".innerGridUplatex merges user packages with minipage", {
     cap <- setup_mocks()
     .innerGridUplatex("a",
         direction = "vertical",
-        gp = list(height = 5), packages = "pkgA"
+        height = .25, packages = "pkgA"
     )
     expect_identical(cap$args$packages, list("mp", "pkgA"))
 })
