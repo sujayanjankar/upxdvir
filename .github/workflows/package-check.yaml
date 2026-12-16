@@ -7,8 +7,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-latest, ubuntu-24.04 ]
-        r-version: [ devel ]
+        os: [ windows-latest, ubuntu-24.04, macos-latest ]
+        r-version: [ release, devel ]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -19,8 +19,6 @@ jobs:
           tools: base
       - name: Install TinyTeX
         uses: s-u/R-actions/tinytex@v2
-        # TODO: Likely purge?
-        # TODO: Move all deps to R CMD check.
       - name: Install upLaTeX and Friends (Windows/macOS)
         shell: bash
         run: |
