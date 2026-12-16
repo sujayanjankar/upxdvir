@@ -2,9 +2,9 @@
 
 [![{upxdvir} Package Check](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml/badge.svg?branch=main)](https://github.com/sujayanjankar/upxdvir/actions/workflows/package-check.yaml)
 
-[![{upxdvir} Code Coverage](https://codecov.io/github/sujayanjankar/upxdvir/branch/main/graph/badge.svg?token=BBHJO1S814)](https://codecov.io/github/sujayanjankar/upxdvir)
-  
-# `{upxdvir}` {-}
+[![{upxdvir} Code Coverage](https://codecov.io/github/sujayanjankar/upxdvir/graph/badge.svg?token=BBHJO1S814)](https://codecov.io/github/sujayanjankar/upxdvir)
+
+# `{upxdvir}`
 
 `{upxdvir}` is an extension to [`{xdvir}`](https://cran.r-project.org/package=xdvir) to enable the use of Unicode, and vertically typeset text with `{grid}` and `{ggplot2}` objects. 
 
@@ -17,13 +17,12 @@ A TeX Live installation is required, steps to install a distribution can be foun
 ### *nix
 
 The following dependencies should be installed with a package manager, such as `apt`.
-Required packages: latexmk, texlive-lang-japanese, libuv1-dev, libfontconfig1-dev, libfreetype-dev, libharfbuzz-dev, libfribidi-dev, libfreetype6-dev, libpng-dev, libtiff5-dev, libjpeg-dev, libwebp-dev, texlive-latex-base
+Required packages: latexmk libcurl4-openssl-dev libfontconfig1-dev libfreetype-dev libfribidi-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff5-dev libuv1-dev libwebp-dev libxml2-dev texlive-lang-japanese
 
 ### macOS & Windows
 
-The following can be installed using the `tlmgr` binary which is bundled with TeX installations.
-
-Required packages: ipaex, japanese-otf, latexmk, lm, ptex, ptex-base, ptex-fontmaps, uplatex, uptex, uptex-base, uptex-fonts, pxrubrica, plext
+System dependencies: freetype2, harfbuzz
+TeX packages (`tlmgr`): latexmk, uplatex, ptex-fontmaps
 
 ## Usage
 

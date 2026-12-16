@@ -5,8 +5,8 @@
 \title{element_uplatex}
 \usage{
 element_uplatex(
-  height = NULL,
   direction = "vertical",
+  height = NULL,
   angle = if (resolveDirection(direction) == "vertical") -0 else 0,
   vjust = if (resolveDirection(direction) == "vertical") 0.5 else 0,
   verbose = FALSE,
@@ -14,11 +14,11 @@ element_uplatex(
 )
 }
 \arguments{
-\item{height}{Can be a number (interpreted as \code{npc} units), or a
-\code{grid::unit}. Default: unset.}
-
 \item{direction}{Can be either 0 or 1. If 0, text is typeset horizontally,
 else vertically. Default: 1.}
+
+\item{height}{Can be a number (interpreted as \code{npc} units), or a
+\code{grid::unit}. Default: unset.}
 
 \item{angle}{The angle to which the text is to be rotated. Default -0
 for vertical typesetting, else 0.}

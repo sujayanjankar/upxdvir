@@ -4,7 +4,7 @@
 \alias{grid.uplatex}
 \title{grid.uplatex}
 \usage{
-grid.uplatex(text, direction = "vertical", verbose = FALSE, ...)
+grid.uplatex(text, direction = "vertical", height = NULL, verbose = FALSE, ...)
 }
 \arguments{
 \item{text}{The up\LaTeX{} fragment to typeset.}
@@ -20,15 +20,14 @@ Default: \code{vertical}.}
 Draws a glyph grob on the specified graphics device.
 }
 \details{
-Height should be supplied as a part of the
-graphical parameters (\code{gpar}s). It can be a number (interpreted as
-\code{npc}), or a \code{grid::unit}. Default: unset.
+Height can be a number (interpreted as
+a \code{grid} \code{npc} unit), or a \code{grid::unit}. Default: unset.
 }
 \examples{
 \dontrun{
 # Needs upLaTeX and grid.
 grid.uplatex("Text")
-grid.uplatex("Text", gp = grid::gpar(height = grid::unit(1, "in")))
+grid.uplatex("Text", height = grid::unit(1, "in"))
 }
 }
 \seealso{

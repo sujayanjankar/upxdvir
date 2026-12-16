@@ -17,17 +17,18 @@ For the best experience, the following system dependencies are recommended
 to be installed:
 \enumerate{
  \item Ubuntu:
- latexmk, texlive-lang-japanese, libuv1-dev,
- libfontconfig1-dev, libfreetype-dev, libharfbuzz-dev,
- libfribidi-dev, libfreetype6-dev, libpng-dev, libtiff5-dev,
- libjpeg-dev, libwebp-dev, texlive-latex-base
-\item macOS, Windows: ipaex, japanese-otf,
- latexmk, lm, ptex, ptex-base, ptex-fontmaps,
- uplatex, uptex, uptex-base, uptex-fonts, pxrubrica, plext
+     latexmk libcurl4-openssl-dev libfontconfig1-dev libfreetype-dev
+     libfribidi-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff5-dev 
+     libuv1-dev libwebp-dev libxml2-dev texlive-lang-japanese
+\item macOS, Windows:
+     System dependencies: freetype2, harfbuzz
+     TeX packages (installed using \code{tlmgr}): latexmk, uplatex,
+     ptex-fontmaps
 }
 Ubuntu dependencies can be installed using \code{apt}.
 On macOS/Windows, \code{tlmgr} can be used to install them, which
 should be available once \code{tinytex} has been installed.
+Refer to \code{vignette("upxdvir")} for more usage information.
 }
 \seealso{
 \url{https://github.com/sujayanjankar/upxdvir}
@@ -35,6 +36,5 @@ should be available once \code{tinytex} has been installed.
 \url{https://github.com/pmur002/xdvir}
 }
 \author{
-Sujay Anjankar \email{sanj402@aucklanduni.ac.nz}
+Sujay Anjankar \email{sujayanjankar@gmail.com}
 }
-\keyword{internal}
