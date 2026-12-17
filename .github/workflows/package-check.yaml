@@ -1,5 +1,9 @@
 name: "{upxdvir} Package Check"
-on: push
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
 jobs:
   check:
     runs-on: ${{ matrix.os }}
